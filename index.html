@@ -163,7 +163,17 @@ main {
     flex-shrink: 0;
 }
 
-/* GEEKIN' TITLE */
+/* RELEASE TITLE */
+.release-title {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+}
+
+.release-title:hover {
+    opacity: 0.75;
+}
+
 h1 {
     font-size: clamp(45px, 7vw, 90px);
     font-weight: 900;
@@ -172,67 +182,27 @@ h1 {
     color: #24A9E0;
 }
 
-/* BY MOFARITY */
-.byline {
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 4px;
-    margin-top: 14px;
+/* LISTEN BUTTON */
+.listen-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 35px;
 
-    color: #ffffff;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    border: 1px solid white;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    transition: all 0.25s ease;
 }
 
-/* MUSIC PLATFORMS */
-.music-platforms {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 22px;
-    margin-top: 25px;
-}
-
-.music-platforms a {
-    width: 38px;
-    height: 38px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    transition: transform 0.2s ease;
-
-    flex-shrink: 0;
-}
-
-.music-platforms a:hover {
-    transform: scale(1.15);
-}
-
-.music-platforms svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-/* BRAND COLORS */
-.spotify-icon {
-    fill: #1DB954;
-}
-
-.youtube-music-icon {
-    fill: #FF0000;
-}
-
-.youtube-icon {
-    fill: #FF0000;
-}
-
-.music-platforms img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.listen-button:hover {
+    background: white;
+    color: black;
 }
 
 /* FOOTER */
@@ -291,19 +261,8 @@ footer a:hover {
         letter-spacing: -3px;
     }
 
-    .byline {
-        font-size: 13px;
-        letter-spacing: 3px;
-    }
-
-    .music-platforms {
-        gap: 18px;
-        margin-top: 22px;
-    }
-
-    .music-platforms a {
-        width: 34px;
-        height: 34px;
+    .listen-button {
+        margin-top: 20px;
     }
 
     footer {
@@ -340,17 +299,9 @@ footer a:hover {
         font-size: clamp(38px, 7vw, 65px);
     }
 
-    .byline {
-        margin-top: 8px;
-    }
-
-    .music-platforms {
+    .listen-button {
         margin-top: 12px;
-    }
-
-    .music-platforms a {
-        width: 30px;
-        height: 30px;
+        padding: 10px 28px;
     }
 
     footer {
@@ -405,95 +356,25 @@ footer a:hover {
     <!-- MAIN CONTENT: BOTTOM CENTRE -->
     <main>
 
-        <h1>GEEKIN'</h1>
+        <!-- STUCK LEVEL 1 TITLE -->
+        <a
+            class="release-title"
+            href="https://distrokid.com/hyperfollow/mofarity/stuck-level-1"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <h1>STUCK LEVEL 1</h1>
+        </a>
 
-        <div class="byline">
-            BY MOFARITY
-        </div>
-
-
-        <!-- MUSIC PLATFORMS -->
-        <div class="music-platforms">
-
-            <!-- SPOTIFY: MOVED TO FIRST POSITION -->
-            <a
-                href="https://open.spotify.com/album/5nS7kijukEgPS9v8eAyZOo"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Spotify"
-            >
-
-                <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    class="spotify-icon"
-                >
-
-                    <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm5.49 17.307a.75.75 0 0 1-1.032.249c-2.826-1.727-6.385-2.118-10.576-1.16a.75.75 0 1 1-.334-1.462c4.587-1.048 8.52-.597 11.694 1.34a.75.75 0 0 1 .248 1.033zm1.47-3.27a.94.94 0 0 1-1.293.31c-3.235-1.99-8.17-2.567-11.998-1.404a.94.94 0 1 1-.547-1.798c4.374-1.327 9.81-.685 13.528 1.6a.94.94 0 0 1 .31 1.292zm.126-3.405C15.205 8.36 8.78 8.148 5.06 9.278a1.125 1.125 0 1 1-.654-2.153c4.27-1.296 11.37-1.045 15.84 1.61a1.125 1.125 0 0 1-1.16 1.93z"/>
-
-                </svg>
-
-            </a>
-
-
-            <!-- YOUTUBE MUSIC -->
-            <a
-                href="https://music.youtube.com/playlist?list=OLAK5uy_nkIMdv6o7lps0Z6JBtVtE2mZBW9Q8tPRQ&si=SSeKr0hLfaS0Itoa"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube Music"
-            >
-
-                <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    class="youtube-music-icon"
-                >
-
-                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 18.2a6.2 6.2 0 1 1 0-12.4 6.2 6.2 0 0 1 0 12.4zm-1.4-9.1v5.8l4.7-2.9-4.7-2.9z"/>
-
-                </svg>
-
-            </a>
-
-
-            <!-- BOOMPLAY: MOVED TO THIRD POSITION -->
-            <a
-                href="https://www.boomplay.com/share/album/EQWTr3oboUa_m3j4qHqW5Ajr"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Boomplay"
-            >
-
-                <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Boomplay_Logo.svg"
-                    alt="Boomplay"
-                >
-
-            </a>
-
-
-            <!-- YOUTUBE -->
-            <a
-                href="https://youtube.com/playlist?list=OLAK5uy_kmaTIvjvevv5PS1iWxwcu6CXmmA33wx9o&si=5tZrEeAklRuTOw5m"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-            >
-
-                <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    class="youtube-icon"
-                >
-
-                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-
-                </svg>
-
-            </a>
-
-        </div>
+        <!-- LISTEN BUTTON -->
+        <a
+            class="listen-button"
+            href="https://distrokid.com/hyperfollow/mofarity/stuck-level-1"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            LISTEN
+        </a>
 
     </main>
 
