@@ -11,9 +11,7 @@
 
 <!-- MOFARITY SEO -->
 <meta name="description" content="Welcome to the official website of Mofarity. Discover music, releases, discography and booking information.">
-
 <meta name="author" content="Mofarity">
-
 <link rel="canonical" href="https://mofarity.com/">
 
 <meta property="og:title" content="MOFARITY">
@@ -162,54 +160,88 @@ main {
     flex-shrink: 0;
 }
 
-/* RELEASE TITLE */
+/* RELEASE TITLE LINK */
 .release-title {
     display: inline-block;
-    color: inherit;
+    color: white;
     text-decoration: none;
+
     transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .release-title:hover {
-    transform: scale(1.04);
+    transform: scale(1.035);
     filter: brightness(1.15);
 }
 
-/* GTA-INSPIRED STUCK LEVEL 1 */
+/* GTA-INSPIRED TITLE */
 h1 {
-    font-family: Impact, "Arial Black", sans-serif;
-    font-size: clamp(45px, 7vw, 90px);
-    font-weight: 900;
-    letter-spacing: -1.5px;
-    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 900;
+
+    line-height: 0.88;
+    letter-spacing: -2px;
     text-transform: uppercase;
 
-    background: linear-gradient(
-        to bottom,
-        #ffffff 0%,
-        #f4f4f4 35%,
-        #c8c8c8 70%,
-        #ffffff 100%
-    );
+    transform: skew(-3deg);
+    filter: drop-shadow(0 7px 3px rgba(0,0,0,0.85));
+}
 
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+/* STUCK - WHITE */
+.stuck {
+    color: #ffffff;
 
-    -webkit-text-stroke: 2.5px #111111;
-
+    -webkit-text-stroke: 2.5px #050505;
     paint-order: stroke fill;
 
-    filter: drop-shadow(0 3px 0 #080808)
-            drop-shadow(0 5px 2px rgba(0, 0, 0, 0.9))
-            drop-shadow(0 9px 7px rgba(0, 0, 0, 0.7));
+    text-shadow:
+        3px 3px 0 #050505,
+        -2px -2px 0 #050505;
+}
+
+/* LEVEL - ELECTRIC MAGENTA */
+.level {
+    color: #ed00ed;
+
+    -webkit-text-stroke: 2.5px #050505;
+    paint-order: stroke fill;
+
+    text-shadow:
+        3px 3px 0 #050505,
+        -2px -2px 0 #050505;
+}
+
+/* NUMBER 1 - GTA YELLOW */
+.number {
+    color: #ffe500;
+
+    -webkit-text-stroke: 3px #050505;
+    paint-order: stroke fill;
+
+    text-shadow:
+        4px 4px 0 #050505,
+        -2px -2px 0 #050505;
+}
+
+/* SECOND TITLE LINE */
+.title-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+    margin-top: 5px;
 }
 
 /* LISTEN BUTTON */
 .listen-button {
     display: inline-block;
-    margin-top: 22px;
+    margin-top: 25px;
     padding: 13px 35px;
 
     border: 1px solid white;
@@ -280,13 +312,26 @@ footer a:hover {
     }
 
     h1 {
-        font-size: clamp(42px, 12vw, 75px);
+        font-size: clamp(55px, 13vw, 85px);
         letter-spacing: -1px;
-        -webkit-text-stroke: 2px #111111;
+        line-height: 0.9;
+    }
+
+    .stuck,
+    .level {
+        -webkit-text-stroke: 2px #050505;
+    }
+
+    .number {
+        -webkit-text-stroke: 2.5px #050505;
+    }
+
+    .title-bottom {
+        gap: 10px;
     }
 
     .listen-button {
-        margin-top: 20px;
+        margin-top: 22px;
     }
 
     footer {
@@ -350,11 +395,8 @@ footer a:hover {
         playsinline
         preload="metadata"
     >
-
         <source src="mofarity-background.mp4" type="video/mp4">
-
         Your browser does not support background video.
-
     </video>
 
 </div>
@@ -385,9 +427,21 @@ footer a:hover {
             target="_blank"
             rel="noopener noreferrer"
         >
-            <h1>STUCK LEVEL 1</h1>
+
+            <h1>
+
+                <span class="stuck">STUCK</span>
+
+                <span class="title-bottom">
+                    <span class="level">LEVEL</span>
+                    <span class="number">1</span>
+                </span>
+
+            </h1>
+
         </a>
 
+        <!-- LISTEN BUTTON -->
         <a
             class="listen-button"
             href="https://distrokid.com/hyperfollow/mofarity/stuck-level-1"
