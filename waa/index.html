@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,14 +14,25 @@
 <meta property="og:url" content="https://mofarity.com/waa">
 <meta property="og:type" content="music.song">
 <meta name="theme-color" content="#08110c">
+
 <style>
 :root {
     --cream: #f3f0e6;
     --muted: #aab7ad;
     --gold: #c9a96a;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { min-height: 100%; background: #08110c; }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: #08110c;
+}
+
 body {
     min-height: 100vh;
     min-height: 100dvh;
@@ -39,11 +51,13 @@ body {
         linear-gradient(145deg, #07100b 0%, #0d1b13 48%, #080f0b 100%);
     font-family: Arial, Helvetica, sans-serif;
 }
+
 body::before {
     content: "WAA";
     position: fixed;
     z-index: -2;
-    left: 50%; top: 48%;
+    left: 50%;
+    top: 48%;
     transform: translate(-50%, -50%) rotate(-8deg);
     white-space: nowrap;
     font-family: Impact, "Arial Black", sans-serif;
@@ -54,6 +68,7 @@ body::before {
     pointer-events: none;
     user-select: none;
 }
+
 body::after {
     content: "";
     position: fixed;
@@ -65,139 +80,405 @@ body::after {
     background-size: 5px 5px;
     mask-image: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
 }
+
+/* PERMANENT AMBIENT GLOW */
+
 .ambient {
-    position: fixed; z-index: -1;
-    width: 280px; height: 280px;
-    border-radius: 50%; filter: blur(85px);
-    opacity: .17; pointer-events: none;
+    position: fixed;
+    z-index: -1;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: .17;
+    pointer-events: none;
     animation: glow 12s ease-in-out infinite alternate;
 }
-.ambient.one { background: #2f8751; left: -130px; top: 15%; }
-.ambient.two { background: #9b3038; right: -150px; bottom: 8%; animation-delay: -5s; }
-@keyframes glow {
-    from { transform: translate3d(0,0,0) scale(.9); }
-    to { transform: translate3d(35px,-25px,0) scale(1.15); }
+
+.ambient.one {
+    background: #2f8751;
+    left: -130px;
+    top: 15%;
 }
-.snow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+.ambient.two {
+    background: #9b3038;
+    right: -150px;
+    bottom: 8%;
+    animation-delay: -5s;
+}
+
+@keyframes glow {
+    from {
+        transform: translate3d(0,0,0) scale(.9);
+    }
+    to {
+        transform: translate3d(35px,-25px,0) scale(1.15);
+    }
+}
+
+/* TEMPORARY DECORATIVE LAYER */
+
+.seasonal-layer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+body.seasonal-active .seasonal-layer {
+    display: block;
+}
+
+.seasonal-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 24%, rgba(201,169,106,.13), transparent 48%),
+        radial-gradient(ellipse at 50% 78%, rgba(232,241,230,.06), transparent 42%);
+}
+
+.snow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
 .flake {
-    position: absolute; top: -35px; left: var(--left);
+    position: absolute;
+    top: -35px;
+    left: var(--left);
     color: rgba(242,246,239,var(--opacity));
     font-size: var(--size);
     animation: snowfall var(--duration) linear var(--delay) infinite;
     text-shadow: 0 0 12px rgba(255,255,255,.15);
     will-change: transform;
 }
+
 @keyframes snowfall {
-    0% { transform: translate3d(0,-30px,0) rotate(0deg); }
-    50% { transform: translate3d(var(--drift),52vh,0) rotate(160deg); }
-    100% { transform: translate3d(calc(var(--drift) * -.45),110vh,0) rotate(320deg); }
+    0% {
+        transform: translate3d(0,-30px,0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(var(--drift),52vh,0) rotate(160deg);
+    }
+    100% {
+        transform: translate3d(calc(var(--drift) * -.45),110vh,0) rotate(320deg);
+    }
 }
-.page { position: relative; z-index: 2; width: 100%; max-width: 470px; text-align: center; }
-.release { margin-bottom: 28px; }
+
+/* MAIN PAGE */
+
+.page {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 470px;
+    text-align: center;
+}
+
+.release {
+    margin-bottom: 28px;
+}
+
 h1 {
     font-family: Impact, "Arial Black", sans-serif;
     font-size: clamp(104px,25vw,158px);
-    line-height: .78; letter-spacing: -5px;
-    color: #f4f1e7; text-shadow: 0 8px 42px rgba(0,0,0,.25);
+    line-height: .78;
+    letter-spacing: -5px;
+    color: #f4f1e7;
+    text-shadow: 0 8px 42px rgba(0,0,0,.25);
 }
+
+/* CLICKABLE ARTIST NAME */
+
 .subtitle {
-    margin-top: 22px; color: #b9c8bb;
-    font-size: 10px; font-weight: 700; letter-spacing: 5px;
+    display: inline-block;
+    margin-top: 22px;
+    color: #b9c8bb;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-decoration: none;
+    transition: color .25s ease, opacity .25s ease;
 }
-.festive-line {
-    display: flex; align-items: center; justify-content: center;
-    gap: 12px; margin: 28px 0 30px;
-    color: var(--gold); font-size: 13px; letter-spacing: 3px;
+
+.subtitle:hover {
+    color: #f3f0e6;
+    opacity: .85;
 }
-.festive-line span:nth-child(2) { color: #a8b7a9; font-size: 9px; letter-spacing: 4px; }
-.platforms { display: grid; gap: 10px; width: 100%; }
+
+.subtitle:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 5px;
+}
+
+/* STREAMING PLATFORMS */
+
+.platforms {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+}
+
 .platform {
     min-height: 54px;
-    display: flex; align-items: center; justify-content: center; gap: 13px;
-    position: relative; overflow: hidden; padding: 14px 20px;
-    border: 1px solid rgba(230,238,226,.15); border-radius: 10px;
-    color: #f7f6ef; background: rgba(238,245,235,.075);
-    backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px);
-    text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    position: relative;
+    overflow: hidden;
+    padding: 14px 20px;
+    border: 1px solid rgba(230,238,226,.15);
+    border-radius: 10px;
+    color: #f7f6ef;
+    background: rgba(238,245,235,.075);
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .4px;
     transition: transform .22s ease, background .22s ease, border-color .22s ease;
     box-shadow: 0 8px 25px rgba(0,0,0,.10);
 }
+
 .platform::before {
-    content: ""; position: absolute; inset: 0; opacity: 0;
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
     background: linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);
-    transform: translateX(-100%); transition: transform .55s ease, opacity .25s ease;
+    transform: translateX(-100%);
+    transition: transform .55s ease, opacity .25s ease;
 }
-.platform:hover { transform: translateY(-2px); background: rgba(238,245,235,.13); border-color: rgba(220,232,215,.35); }
-.platform:hover::before { opacity: 1; transform: translateX(100%); }
-.platform:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.platform img { width: 21px; height: 21px; object-fit: contain; flex: 0 0 21px; }
-.platform .boomplay-icon { width: 23px; height: 23px; flex-basis: 23px; }
-.footer { margin-top: 30px; color: rgba(224,232,220,.32); font-size: 8px; letter-spacing: 2.5px; }
+
+.platform:hover {
+    transform: translateY(-2px);
+    background: rgba(238,245,235,.13);
+    border-color: rgba(220,232,215,.35);
+}
+
+.platform:hover::before {
+    opacity: 1;
+    transform: translateX(100%);
+}
+
+.platform:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.platform img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    flex: 0 0 21px;
+}
+
+.platform .boomplay-icon {
+    width: 23px;
+    height: 23px;
+    flex-basis: 23px;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 30px;
+    color: rgba(224,232,220,.32);
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+/* TEMPORARY DECORATIVE STARS */
+
 .corner-star {
-    position: fixed; z-index: 1; color: rgba(211,184,126,.6);
-    font-size: 18px; pointer-events: none;
+    position: absolute;
+    z-index: 1;
+    color: rgba(211,184,126,.6);
+    font-size: 18px;
+    pointer-events: none;
     animation: twinkle 3.8s ease-in-out infinite;
 }
-.corner-star.a { top: 11%; left: 10%; }
-.corner-star.b { top: 22%; right: 12%; animation-delay: -1.3s; font-size: 12px; }
-.corner-star.c { bottom: 16%; left: 13%; animation-delay: -2.1s; font-size: 13px; }
-.corner-star.d { bottom: 10%; right: 9%; animation-delay: -.7s; }
-@keyframes twinkle {
-    0%,100% { opacity: .35; transform: scale(.8) rotate(0deg); }
-    50% { opacity: .9; transform: scale(1.18) rotate(18deg); }
+
+.corner-star.a {
+    top: 11%;
+    left: 10%;
 }
-@media (min-width:700px) { body { padding-top: 50px; padding-bottom: 36px; } .platforms { gap: 11px; } .platform { min-height: 57px; } }
-@media (max-width:380px) { body { padding-left: 17px; padding-right: 17px; } h1 { font-size: 112px; } .platform { min-height: 51px; } }
+
+.corner-star.b {
+    top: 22%;
+    right: 12%;
+    animation-delay: -1.3s;
+    font-size: 12px;
+}
+
+.corner-star.c {
+    bottom: 16%;
+    left: 13%;
+    animation-delay: -2.1s;
+    font-size: 13px;
+}
+
+.corner-star.d {
+    bottom: 10%;
+    right: 9%;
+    animation-delay: -.7s;
+}
+
+@keyframes twinkle {
+    0%,100% {
+        opacity: .35;
+        transform: scale(.8) rotate(0deg);
+    }
+    50% {
+        opacity: .9;
+        transform: scale(1.18) rotate(18deg);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (min-width:700px) {
+    body {
+        padding-top: 50px;
+        padding-bottom: 36px;
+    }
+
+    .platforms {
+        gap: 11px;
+    }
+
+    .platform {
+        min-height: 57px;
+    }
+}
+
+@media (max-width:380px) {
+    body {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    h1 {
+        font-size: 112px;
+    }
+
+    .platform {
+        min-height: 51px;
+    }
+}
+
 @media (prefers-reduced-motion:reduce) {
-    *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="ambient one"></div><div class="ambient two"></div>
-<div class="snow" aria-hidden="true">
-    <span class="flake" style="--left:4%;--size:13px;--duration:14s;--delay:-7s;--drift:25px;--opacity:.65">✦</span>
-    <span class="flake" style="--left:12%;--size:9px;--duration:18s;--delay:-12s;--drift:-18px;--opacity:.7">❄</span>
-    <span class="flake" style="--left:21%;--size:15px;--duration:16s;--delay:-3s;--drift:30px;--opacity:.45">✧</span>
-    <span class="flake" style="--left:32%;--size:10px;--duration:20s;--delay:-15s;--drift:-24px;--opacity:.7">❄</span>
-    <span class="flake" style="--left:43%;--size:12px;--duration:17s;--delay:-8s;--drift:18px;--opacity:.55">✦</span>
-    <span class="flake" style="--left:55%;--size:8px;--duration:19s;--delay:-4s;--drift:-30px;--opacity:.65">❄</span>
-    <span class="flake" style="--left:66%;--size:14px;--duration:15s;--delay:-10s;--drift:22px;--opacity:.5">✧</span>
-    <span class="flake" style="--left:76%;--size:10px;--duration:21s;--delay:-17s;--drift:-20px;--opacity:.7">❄</span>
-    <span class="flake" style="--left:88%;--size:15px;--duration:18s;--delay:-6s;--drift:28px;--opacity:.55">✦</span>
-    <span class="flake" style="--left:96%;--size:9px;--duration:16s;--delay:-13s;--drift:-16px;--opacity:.7">❄</span>
+
+<!-- PERMANENT AMBIENT EFFECTS -->
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<!-- TEMPORARY FESTIVE VISUALS -->
+<div class="seasonal-layer" aria-hidden="true">
+
+    <div class="seasonal-glow"></div>
+
+    <div class="snow">
+        <span class="flake" style="--left:4%;--size:13px;--duration:14s;--delay:-7s;--drift:25px;--opacity:.65">✦</span>
+        <span class="flake" style="--left:12%;--size:9px;--duration:18s;--delay:-12s;--drift:-18px;--opacity:.7">❄</span>
+        <span class="flake" style="--left:21%;--size:15px;--duration:16s;--delay:-3s;--drift:30px;--opacity:.45">✧</span>
+        <span class="flake" style="--left:32%;--size:10px;--duration:20s;--delay:-15s;--drift:-24px;--opacity:.7">❄</span>
+        <span class="flake" style="--left:43%;--size:12px;--duration:17s;--delay:-8s;--drift:18px;--opacity:.55">✦</span>
+        <span class="flake" style="--left:55%;--size:8px;--duration:19s;--delay:-4s;--drift:-30px;--opacity:.65">❄</span>
+        <span class="flake" style="--left:66%;--size:14px;--duration:15s;--delay:-10s;--drift:22px;--opacity:.5">✧</span>
+        <span class="flake" style="--left:76%;--size:10px;--duration:21s;--delay:-17s;--drift:-20px;--opacity:.7">❄</span>
+        <span class="flake" style="--left:88%;--size:15px;--duration:18s;--delay:-6s;--drift:28px;--opacity:.55">✦</span>
+        <span class="flake" style="--left:96%;--size:9px;--duration:16s;--delay:-13s;--drift:-16px;--opacity:.7">❄</span>
+    </div>
+
+    <div class="corner-star a">✧</div>
+    <div class="corner-star b">✦</div>
+    <div class="corner-star c">✧</div>
+    <div class="corner-star d">✦</div>
+
 </div>
-<div class="corner-star a" aria-hidden="true">✧</div>
-<div class="corner-star b" aria-hidden="true">✦</div>
-<div class="corner-star c" aria-hidden="true">✧</div>
-<div class="corner-star d" aria-hidden="true">✦</div>
+
+<!-- PERMANENT WAA CONTENT -->
 <main class="page">
+
     <section class="release" aria-label="WAA">
         <h1>WAA</h1>
-        <div class="subtitle">MOFARITY</div>
+
+        <a href="https://mofarity.com" class="subtitle">
+            MOFARITY
+        </a>
     </section>
-    <div class="festive-line" aria-hidden="true"><span>✦</span><span>A LITTLE CHRISTMAS MAGIC</span><span>✦</span></div>
+
     <nav class="platforms" aria-label="Streaming platforms">
+
         <a class="platform" href="https://open.spotify.com/track/1yUL1wf4vat6NerhpFsjG7" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="" aria-hidden="true"><span>Spotify</span>
+            <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="" aria-hidden="true">
+            <span>Spotify</span>
         </a>
+
         <a class="platform" href="https://music.apple.com/us/song/waa/6817929614" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/applemusic/FA243C" alt="" aria-hidden="true"><span>Apple Music</span>
+            <img src="https://cdn.simpleicons.org/applemusic/FA243C" alt="" aria-hidden="true">
+            <span>Apple Music</span>
         </a>
+
         <a class="platform" href="https://youtu.be/L7a1FlQoMKI" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/youtube/FF0033" alt="" aria-hidden="true"><span>YouTube</span>
+            <img src="https://cdn.simpleicons.org/youtube/FF0033" alt="" aria-hidden="true">
+            <span>YouTube</span>
         </a>
+
         <a class="platform" href="https://music.youtube.com/watch?v=L7a1FlQoMKI&amp;si=6j5qNM2m-yrrUhJy" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/youtubemusic/FF0000" alt="" aria-hidden="true"><span>YouTube Music</span>
+            <img src="https://cdn.simpleicons.org/youtubemusic/FF0000" alt="" aria-hidden="true">
+            <span>YouTube Music</span>
         </a>
+
         <a class="platform" href="https://www.boomplay.com/share/music/EQs4p-uunYNYIIdLPnvGSz4Y" target="_blank" rel="noopener noreferrer">
-            <img class="boomplay-icon" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Boomplay_Logo.svg" alt="" aria-hidden="true"><span>Boomplay</span>
+            <img class="boomplay-icon" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Boomplay_Logo.svg" alt="" aria-hidden="true">
+            <span>Boomplay</span>
         </a>
+
         <a class="platform" href="https://audiomack.com/mofarity/song/waa" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/audiomack/FFA200" alt="" aria-hidden="true"><span>Audiomack</span>
+            <img src="https://cdn.simpleicons.org/audiomack/FFA200" alt="" aria-hidden="true">
+            <span>Audiomack</span>
         </a>
+
     </nav>
-    <footer class="footer">© 2026</footer>
+
+    <footer class="footer">© 2026 Venanzio Ndoore</footer>
+
 </main>
+
+<!-- AUTOMATIC SEASONAL SWITCH -->
+<script>
+(() => {
+    const today = new Date();
+    const month = today.getMonth();
+    const day = today.getDate();
+
+    // Temporary visuals appear on December 24 and 25.
+    if (month === 11 && (day === 24 || day === 25)) {
+        document.body.classList.add("seasonal-active");
+    }
+})();
+</script>
+
 </body>
 </html>
