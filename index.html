@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,10 +104,8 @@ body {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-
     display: flex;
     flex-direction: column;
-
     padding: 35px 6% 0;
 }
 
@@ -115,7 +113,6 @@ body {
 .discography-area {
     flex: 1;
     min-height: 120px;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -125,16 +122,12 @@ body {
 .discography {
     display: inline-block;
     padding: 13px 30px;
-
     border: 1px solid white;
-
     color: white;
     text-decoration: none;
-
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 3px;
-
     transition: all 0.25s ease;
 }
 
@@ -147,16 +140,12 @@ body {
 main {
     width: 100%;
     margin-top: auto;
-
     text-align: center;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     padding: 15px 0 24px;
-
     flex-shrink: 0;
 }
 
@@ -165,7 +154,6 @@ main {
     display: inline-block;
     color: white;
     text-decoration: none;
-
     transition: transform 0.25s ease, filter 0.25s ease;
 }
 
@@ -174,68 +162,29 @@ main {
     filter: brightness(1.15);
 }
 
-/* GTA-INSPIRED TITLE */
+/* GEEKIN' TITLE */
 h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-
     font-family: Impact, "Arial Black", sans-serif;
     font-size: clamp(52px, 8vw, 100px);
     font-weight: 900;
-
     line-height: 0.88;
     letter-spacing: -2px;
     text-transform: uppercase;
-
     transform: skew(-3deg);
     filter: drop-shadow(0 7px 3px rgba(0,0,0,0.85));
 }
 
-/* STUCK - WHITE */
+/* GEEKIN' - WHITE */
 .stuck {
     color: #ffffff;
-
     -webkit-text-stroke: 2.5px #050505;
     paint-order: stroke fill;
-
     text-shadow:
         3px 3px 0 #050505,
         -2px -2px 0 #050505;
-}
-
-/* LEVEL - ELECTRIC MAGENTA */
-.level {
-    color: #ed00ed;
-
-    -webkit-text-stroke: 2.5px #050505;
-    paint-order: stroke fill;
-
-    text-shadow:
-        3px 3px 0 #050505,
-        -2px -2px 0 #050505;
-}
-
-/* NUMBER 1 - GTA YELLOW */
-.number {
-    color: #ffe500;
-
-    -webkit-text-stroke: 3px #050505;
-    paint-order: stroke fill;
-
-    text-shadow:
-        4px 4px 0 #050505,
-        -2px -2px 0 #050505;
-}
-
-/* SECOND TITLE LINE */
-.title-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 15px;
-    margin-top: 5px;
 }
 
 /* LISTEN BUTTON */
@@ -243,16 +192,12 @@ h1 {
     display: inline-block;
     margin-top: 25px;
     padding: 13px 35px;
-
     border: 1px solid white;
-
     color: white;
     text-decoration: none;
-
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 3px;
-
     transition: all 0.25s ease;
 }
 
@@ -265,23 +210,17 @@ h1 {
 footer {
     width: calc(100% + 12vw);
     margin-left: -6vw;
-
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 30px;
-
     font-size: 10px;
     letter-spacing: 2px;
-
     padding: 19px 6%;
-
     background: rgba(0, 0, 0, 0.48);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-
     flex-shrink: 0;
 }
 
@@ -317,17 +256,8 @@ footer a:hover {
         line-height: 0.9;
     }
 
-    .stuck,
-    .level {
+    .stuck {
         -webkit-text-stroke: 2px #050505;
-    }
-
-    .number {
-        -webkit-text-stroke: 2.5px #050505;
-    }
-
-    .title-bottom {
-        gap: 10px;
     }
 
     .listen-button {
@@ -337,12 +267,9 @@ footer a:hover {
     footer {
         width: calc(100% + 40px);
         margin-left: -20px;
-
         gap: 20px;
         font-size: 9px;
-
         padding: 17px 20px;
-
         background: rgba(0, 0, 0, 0.52);
         backdrop-filter: blur(5px);
         -webkit-backdrop-filter: blur(5px);
@@ -423,20 +350,11 @@ footer a:hover {
 
         <a
             class="release-title"
-            href="https://mofarity.com/stuck-level-1"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/geekin"
         >
 
             <h1>
-
-                <span class="stuck">STUCK</span>
-
-                <span class="title-bottom">
-                    <span class="level">LEVEL</span>
-                    <span class="number">1</span>
-                </span>
-
+                <span class="stuck">GEEKIN'</span>
             </h1>
 
         </a>
@@ -444,9 +362,7 @@ footer a:hover {
         <!-- LISTEN BUTTON -->
         <a
             class="listen-button"
-            href="https://mofarity.com/stuck-level-1"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/geekin"
         >
             LISTEN
         </a>
@@ -476,3 +392,4 @@ footer a:hover {
 
 </body>
 </html>
+```
